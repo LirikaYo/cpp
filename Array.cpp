@@ -9,26 +9,16 @@ const std::vector<double>& Array::getArray() {
 	return N;
 }
 void Array::Random() {
-	for (int i = 0; i < N.size(); i++) {
-		N[i] = (rand() % 2001 - 1000) / 100.0;
-	}
+	std::generate(N.begin(), N.end(), []() {return (rand() % 2001 - 1000) / 100.0; });
 }
 double Array::Zadacha1() {
 	double sum = 0;
-	for (int i = 0; i < N.size(); i++) {
-		if (N[i] < 0) {
-			sum += N[i];
-		}
-	}
+	std::for_each(N.begin(), N.end(), [&sum](double x) { if (x < 0) sum += x; });
 	return sum;
 }
 double Array::Zadacha2() {
 	double sum = 0;
-	for (int i = 0; i < N.size(); i++) {
-		if (N[i] > 0) {
-			sum += N[i];
-		}
-	}
+	std::for_each(N.begin(), N.end(), [&sum](double x) { if (x > 0) sum += x; });
 	return sum;
 }
 double Array::Zadacha3() {
@@ -75,9 +65,8 @@ double Array::Zadacha6() {
 		return 0;
 	}
 	double prod = 1;
-	for (int i = 0; i < N.size(); i += 2) {
-		prod *= N[i];
-	}
+	int index = 0;
+	std::for_each(N.begin(), N.end(), [&prod, &index](double x) {if (index % 2 == 0) prod *= x; index++; });
 	return prod;
 }
 double Array::Zadacha7() {
@@ -100,9 +89,8 @@ double Array::Zadacha8() {
 		return 0;
 	}
 	double sum = 0;
-	for (int i = 1; i < N.size(); i += 2) {
-		sum += N[i];
-	}
+	int index = 0;
+	std::for_each(N.begin(), N.end(), [&sum, &index](double x) {if (index % 2 != 0) sum += x; index++;});
 	return sum;
 }
 double Array::Zadacha9() {
