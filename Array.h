@@ -6,7 +6,7 @@ class Array {
 private:
 	std::vector<double> N;
 public:
-	Array();
+	Array() = default;
 	Array(const int _N);
 	const std::vector<double>& getArray();
 	void Random();
