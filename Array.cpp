@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-Array::Array() { }
 Array::Array(const int _N) :N(_N) { }
 const std::vector<double>& Array::getArray() {
 	return N;
@@ -25,9 +24,7 @@ double Array::Zadacha3() {
 	auto itMin = std::min_element(N.begin(), N.end());
 	auto itMax = std::max_element(N.begin(), N.end());
 	if (itMin > itMax) {
-		auto tmp = itMin; 
-		itMin = itMax; 
-		itMax = tmp;
+		std::swap(itMin, itMax);
 	}
 	if (itMin + 1 >= itMax) {
 		return 0;
@@ -45,10 +42,8 @@ double Array::Zadacha5() {
 	auto itMin = std::min_element(N.begin(), N.end(), [](double a, double b) { return std::abs(a) < std::abs(b); });
 	auto itMax = std::max_element(N.begin(), N.end(), [](double a, double b) { return std::abs(a) < std::abs(b); });
 	if (itMin > itMax) {
-		auto tmp = itMin;
-		itMin = itMax;
-		itMax = tmp;
-	}	
+		std::swap(itMin, itMax);
+	}
 	if (itMin + 1 >= itMax) {
 		std::sort(N.begin(), N.end(), [](double a, double b) { return a > b; });
 		return 0;
@@ -90,7 +85,7 @@ double Array::Zadacha8() {
 	}
 	double sum = 0;
 	int index = 0;
-	std::for_each(N.begin(), N.end(), [&sum, &index](double x) {if (index % 2 != 0) sum += x; index++;});
+	std::for_each(N.begin(), N.end(), [&sum, &index](double x) {if (index % 2 != 0) sum += x; index++; });
 	return sum;
 }
 double Array::Zadacha9() {
