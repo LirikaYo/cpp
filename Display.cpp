@@ -20,7 +20,9 @@ void display::printResult(const std::string& text, double value) {
 void display::Menu() {
 	int choice = 0;
 	int n = 0;
-	vvod(n, "Enter size N: ");
+	while (n <= 0) {
+		vvod(n, "Enter size N more zero : ");
+	}
 	Array arr(n);
 	arr.Random();
 	printArray(arr.getArray());
