@@ -27,15 +27,15 @@ void display::Menu() {
 	arr.Random();
 	printArray(arr.getArray());
 	do {
-		std::cout << "1.Zadacha1" << std::endl;
-		std::cout << "2.Zadacha2" << std::endl;
-		std::cout << "3.Zadacha3" << std::endl;
-		std::cout << "4.Zadacha4" << std::endl;
-		std::cout << "5.Zadacha5" << std::endl;
-		std::cout << "6.Zadacha6" << std::endl;
-		std::cout << "7.Zadacha7" << std::endl;
-		std::cout << "8.Zadacha8" << std::endl;
-		std::cout << "9.Zadacha9" << std::endl;
+		std::cout << "1.Zadacha1 Sum of negative elements" << std::endl;
+		std::cout << "2.Zadacha2 Sum of positive elements" << std::endl;
+		std::cout << "3.Zadacha3 Product of elements between max and min " << std::endl;
+		std::cout << "4.Zadacha4 Sort array in ascending order" << std::endl;
+		std::cout << "5.Zadacha5 Product between abs max and min; sort descending" << std::endl;
+		std::cout << "6.Zadacha6 Product of elements with even indices" << std::endl;
+		std::cout << "7.Zadacha7 Sum between first and last zeros; move non-negatives first" << std::endl;
+		std::cout << "8.Zadacha8 Sum of elements with odd indices" << std::endl;
+		std::cout << "9.Zadacha9 Sum between first and last negatives; compress array by abs value" << std::endl;
 		std::cout << "0. Exit" << std::endl;
 		vvod(choice, "Your choice : ");
 		switch (choice) {
